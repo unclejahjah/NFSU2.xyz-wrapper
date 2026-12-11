@@ -1,0 +1,44 @@
+{
+  "name": "nfsu2-deck",
+  "productName": "NFSU2 Deck",
+  "version": "1.0.0",
+  "description": "Standalone full-screen launcher for nfsu2.xyz on Steam Deck",
+  "main": "src/main.js",
+  "author": "Jah",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --linux AppImage --x64"
+  },
+  "build": {
+    "appId": "xyz.nfsu2.deck",
+    "artifactName": "NFSU2-Deck-${version}-x86_64.AppImage",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game",
+      "icon": "build/icon.png",
+      "executableName": "nfsu2-deck",
+      "syncDesktopName": true
+    },
+    "publish": null
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "desktopName": "nfsu2-deck.desktop",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/unclejahjah/NFSU2.xyz-wrapper.git"
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>NFSU2 Deck</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+  html,body{margin:0;height:100%;background:#0b0d12;color:#e8ecf2;font-family:system-ui,sans-serif}
+  main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+  h1{margin:0;font-size:32px} p{margin:0;opacity:.75;max-width:640px}
+  .btns{display:flex;gap:16px;margin-top:10px}
+  button{font:600 20px system-ui;padding:14px 28px;border-radius:12px;border:2px solid #3a4150;background:#1a1f29;color:#fff}
+  button:focus{outline:none;border-color:#4da3ff;background:#22324a}
+  small{opacity:.5}
+</style></head>
+<body><main>
+  <h1>Can't reach the game</h1>
+  <p>Check the Deck is online, then try again.</p>
+  <small id="reason"></small>
+  <div class="btns"><button id="retry">Ⓐ Retry</button><button id="quit">Ⓑ Quit</button></div>
+  <small>It also retries on its own every 15 seconds.</small>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.getElementById('reason').textContent = q.get('reason') || '';
+  const retry = () => window.nfsu2deck.retry(), quit = () => window.nfsu2deck.quit();
+  document.getElementById('retry').onclick = retry;
+  document.getElementById('quit').onclick = quit;
+  document.getElementById('retry').focus();
+  addEventListener('keydown', e => { if (e.key === 'Enter') retry(); if (e.key === 'Escape') quit(); });
+  setTimeout(retry, 15000);
+  let prev = {};
+  setInterval(() => {
+    for (const p of navigator.getGamepads()) {
+      if (!p) continue;
+      const a = p.buttons[0]?.pressed, b = p.buttons[1]?.pressed;
+      if (a && !prev.a) retry(); if (b && !prev.b) quit();
+      prev = { a, b };
+    }
+  }, 50);
+</script>
+</body></html>
